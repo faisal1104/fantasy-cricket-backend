@@ -5,6 +5,5 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface SquadRepository extends JpaRepository<Squad, Long> {
-    Optional<Squad> findByUserId(Long userId);
+  Optional<Squad> findByUserId(Long userId);
 }
-

@@ -2,10 +2,15 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '3.5.0'
     id 'io.spring.dependency-management' version '1.1.7'
+    id 'com.github.sherter.google-java-format' version '0.9'
 }
 
 group = 'com.fantasy'
 version = '0.0.1-SNAPSHOT'
+
+ext {
+    googleJavaFormatVersion = '1.35.0'
+}
 
 java {
     toolchain {
@@ -32,4 +37,15 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+googleJavaFormat {
+    toolVersion = googleJavaFormatVersion
+    source 'src/main/java'
+    include '**/*.java'
+}
+
+// Ensure formatting happens before compilation (code may be modified in-place).
+tasks.named('compileJava') {
+    dependsOn tasks.named('googleJavaFormat')
 }
