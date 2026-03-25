@@ -34,4 +34,14 @@ public class Player {
     this.name = name;
     this.role = role;
   }
+
+  /**
+   * Dummy fantasy points for UI display (not persisted).
+   *
+   * <p>For now this is deterministic based on player id so the UI stays stable.
+   */
+  public int getFantasyPoints() {
+    if (this.id == null) return 0;
+    return (int) ((this.id % 50) + 10);
+  }
 }

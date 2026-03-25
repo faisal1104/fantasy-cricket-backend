@@ -2,6 +2,7 @@ package com.fantasy.league.service;
 
 import com.fantasy.league.dto.SquadRequestDto;
 import com.fantasy.league.exception.SquadInvalidException;
+import com.fantasy.league.exception.SquadNotFoundException;
 import com.fantasy.league.model.Player;
 import com.fantasy.league.model.Squad;
 import com.fantasy.league.repository.PlayerRepository;
@@ -22,15 +23,15 @@ public class SquadService {
 
   @Transactional
   public Squad saveSquad(SquadRequestDto dto) {
-    SquadValidationAgent.ValidationResult result = validationAgent.validate(dto);
-    if (!result.valid()) {
-      throw new SquadInvalidException(result.errors());
-    }
-
     List<Long> requestedIds = dto.getPlayerIds();
     List<Player> players = playerRepository.findAllById(requestedIds);
     if (players.size() != requestedIds.size()) {
       throw new SquadInvalidException(List.of("One or more player IDs are invalid"));
+    }
+
+    SquadValidationAgent.ValidationResult result = validationAgent.validate(dto, players);
+    if (!result.valid()) {
+      throw new SquadInvalidException(result.errors());
     }
 
     Squad squad =
@@ -48,5 +49,12 @@ public class SquadService {
   @Transactional(readOnly = true)
   public Optional<Squad> getSquadByUserId(Long userId) {
     return squadRepository.findByUserId(userId);
+  }
+
+  @Transactional
+  public void deleteSquadByUserId(Long userId) {
+    Squad squad =
+        squadRepository.findByUserId(userId).orElseThrow(() -> new SquadNotFoundException(userId));
+    squadRepository.delete(squad);
   }
 }

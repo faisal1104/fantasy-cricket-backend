@@ -8,6 +8,7 @@ import com.fantasy.league.service.SquadService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -33,5 +34,11 @@ public class SquadController {
     Squad squad =
         squadService.getSquadByUserId(userId).orElseThrow(() -> new SquadNotFoundException(userId));
     return ResponseEntity.ok(new ApiResponse<>(squad));
+  }
+
+  @DeleteMapping("{userId}")
+  public ResponseEntity<ApiResponse<Boolean>> deleteSquad(@PathVariable Long userId) {
+    squadService.deleteSquadByUserId(userId);
+    return ResponseEntity.ok(new ApiResponse<>(true));
   }
 }
