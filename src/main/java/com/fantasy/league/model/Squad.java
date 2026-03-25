@@ -45,5 +45,10 @@ public class Squad {
     this.players = new ArrayList<>(players);
     this.captainId = captainId;
   }
-}
 
+  public static Squad forUser(long userId) {
+    Squad squad = new Squad();
+    squad.setUserId(userId);
+    return squad;
+  }
+}
