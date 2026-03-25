@@ -38,6 +38,21 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    // Only run unit tests during `./gradlew clean build`.
+    // Integration/controller tests must be executed manually via `./gradlew integrationTest`.
+    exclude 'com/fantasy/league/controller/**'
+}
+
+tasks.register('integrationTest', Test) {
+    description = 'Runs backend integration tests (MockMvc/controller).'
+    group = 'verification'
+    useJUnitPlatform()
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    // Run only the controller-level integration tests.
+    include 'com/fantasy/league/controller/**'
 }
 
 googleJavaFormat {

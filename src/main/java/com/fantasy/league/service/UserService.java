@@ -26,6 +26,10 @@ public class UserService {
     String username = normalizeUsername(dto.getUsername());
     String password = dto.getPassword();
 
+    if (password == null || password.isBlank()) {
+      throw new IllegalArgumentException("Password must not be empty");
+    }
+
     if (userRepository.existsByUsernameIgnoreCase(username)) {
       throw new DuplicateUsernameException(username);
     }
