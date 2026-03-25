@@ -94,6 +94,8 @@ class BackendControllerIntegrationTest {
             + playerIds.get(1)
             + ","
             + playerIds.get(2)
+            + ","
+            + playerIds.get(3)
             + "],\"captainId\":"
             + captainId
             + "}";
